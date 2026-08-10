@@ -1,0 +1,14 @@
+# Direct top-level dependencies for the Loan Application Screener.
+# Versions are the ones proven to work together against this Ollama/Postgres setup.
+langgraph==1.2.9
+langchain-core==1.5.0
+langchain-ollama==1.1.0
+psycopg[binary]==3.3.4
+streamlit==1.60.0
+pandas==3.0.3
+python-dotenv==1.2.2
+
+# Deliberately NOT here:
+#   langgraph-checkpoint-postgres - this graph has no checkpointer. Screening is fast and
+#     deterministic, so caching buys nothing, and a served checkpoint would replay the
+#     append-reducer `agent_path` and show a doubled path. See CLAUDE.md.
